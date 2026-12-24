@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1d2530">
+<title>Crowded City</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="stat" id="hCount"><b id="nCount">5</b><span>crowd</span></div>
+  <div class="stat" id="hTime"><b id="nTime">2:00</b><span>time left</span></div>
+  <div id="board"><h3>Top crowds</h3><ol id="boardList"></ol></div>
+  <canvas id="mini" width="140" height="140"></canvas>
+  <div id="toast"></div>
+</div>
+
+<div id="menu" class="screen">
+  <div class="card">
+    <h1>CROWDED<br><em>CITY</em></h1>
+    <p class="tag">Grow the biggest crowd in the city.</p>
+    <label for="nm">Your name</label>
+    <input id="nm" maxlength="12" placeholder="Enter a name" autocomplete="off">
+    <button id="play" class="big">PLAY</button>
+    <div class="best">Best crowd: <b id="best">0</b></div>
+    <details>
+      <summary>How to play</summary>
+      <ul>
+        <li><b>Move:</b> mouse, arrow keys / WASD, or drag on a touch screen.</li>
+        <li><b>Grow:</b> run into the walking people to make them join your crowd.</li>
+        <li><b>Fight:</b> touch a smaller crowd to steal its people. A bigger crowd steals yours, so run!</li>
+        <li><b>Win:</b> be the biggest crowd when the 2 minutes end. If your crowd drops to zero, it is over.</li>
+        <li><b>Sound:</b> press M to mute.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<div id="over" class="screen hidden">
+  <div class="card">
+    <h2 id="oTitle">Time up!</h2>
+    <p id="oSub" class="tag"></p>
+    <table>
+      <tr><td>Final crowd</td><td id="oSize">0</td></tr>
+      <tr><td>Biggest crowd</td><td id="oPeak">0</td></tr>
+      <tr><td>People joined</td><td id="oJoined">0</td></tr>
+      <tr><td>Crowds beaten</td><td id="oKills">0</td></tr>
+      <tr><td>Rank</td><td id="oRank">-</td></tr>
+    </table>
+    <button id="again" class="big">PLAY AGAIN</button>
+    <button id="home" class="ghost">Menu</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
